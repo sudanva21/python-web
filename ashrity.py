@@ -1,7 +1,7 @@
 from pywebio.input import input, NUMBER
 from pywebio.output import put_text, put_table, put_buttons, clear, put_markdown
 from pywebio import start_server
-import random, time
+import random, time, os
 
 # ---------------- GLOBALS ----------------
 board = [" " for _ in range(9)]
@@ -316,4 +316,5 @@ def main():
     main_car_game()
 
 # ---------------- RUN ----------------
-start_server(main, port=8080, debug=True)
+port = int(os.environ.get("PORT", 8080))
+start_server(main, port=port, host="0.0.0.0", debug=True)
